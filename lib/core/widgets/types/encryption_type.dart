@@ -1,0 +1,1 @@
+enum EncryptionType { rsa, grasshopper }
