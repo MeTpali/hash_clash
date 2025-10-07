@@ -12,6 +12,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
     : _authRepository = authRepository,
       super(const AuthState.loggedOut());
 
+  AuthState get authState => state;
+
   Future<Result<void>> signIn({
     required String login,
     required String password,

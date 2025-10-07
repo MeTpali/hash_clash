@@ -22,7 +22,7 @@ class TextsRepository {
     try {
       final response = await _dio.post<Map<String, dynamic>>(
         '$path/',
-        data: textCreateRequest,
+        data: textCreateRequest.toJson(),
       );
 
       if (response.statusCode == 401) {
@@ -144,7 +144,7 @@ class TextsRepository {
       final response = await _dio.put<Map<String, dynamic>>(
         '$path/$textId',
         queryParameters: {'text_id': textId, 'user_id': userId},
-        data: textUpdateRequest,
+        data: textUpdateRequest.toJson(),
       );
 
       if (response.statusCode == 401) {

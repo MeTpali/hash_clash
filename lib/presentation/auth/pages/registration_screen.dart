@@ -7,6 +7,8 @@ import '../../../core/theme/constants/constants.dart';
 import '../../../core/theme/constants/types.dart';
 import '../../../core/utils/ui_utils.dart';
 import '../../../core/widgets/buttons/main_button.dart';
+import '../../../di/hash_clash_di.dart';
+import '../../../routing/app_router.dart';
 
 @RoutePage()
 class RegistrationScreen extends ConsumerStatefulWidget {
@@ -18,9 +20,7 @@ class RegistrationScreen extends ConsumerStatefulWidget {
 
 class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   late final TextEditingController _usernameController;
-  late final TextEditingController _emailController;
   late final TextEditingController _passwordController;
-  bool _emailIsValid = true;
   bool _passwordIsValid = true;
   bool _obscurePassword = true;
 
@@ -28,15 +28,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   void initState() {
     super.initState();
     _usernameController = TextEditingController();
-    _emailController = TextEditingController();
     _passwordController = TextEditingController();
-  }
-
-  bool isValidEmail(String email) {
-    final emailRegex = RegExp(
-      r'^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$',
-    );
-    return emailRegex.hasMatch(email);
   }
 
   bool isStrongPassword(String password) {
@@ -56,10 +48,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   }
 
   bool _validCreds() {
-    _emailIsValid = isValidEmail(_emailController.text);
     _passwordIsValid = isStrongPassword(_passwordController.text);
     setState(() {});
-    return _emailIsValid && _passwordIsValid;
+    return _passwordIsValid;
   }
 
   final _border = OutlineInputBorder(
@@ -69,11 +60,6 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final emailBorder = _border.copyWith(
-      borderSide: BorderSide(
-        color: _emailIsValid ? TopGColors.primary : TopGColors.yRed,
-      ),
-    );
     final passwordBorder = _border.copyWith(
       borderSide: BorderSide(
         color: _passwordIsValid ? TopGColors.primary : TopGColors.yRed,
@@ -115,30 +101,6 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                 ),
                 style: const TextStyle(fontSize: 20),
               ),
-              const SizedBox(height: 15),
-              TextField(
-                controller: _emailController,
-                decoration: InputDecoration(
-                  border: emailBorder,
-                  enabledBorder: emailBorder,
-                  focusedBorder: emailBorder,
-                  disabledBorder: emailBorder,
-                  errorBorder: emailBorder,
-                  focusedErrorBorder: emailBorder,
-                  labelText: 'E-mail',
-                  labelStyle: TextStyle(
-                    color: _emailIsValid ? TopGColors.primary : TopGColors.yRed,
-                  ),
-                ),
-                style: const TextStyle(fontSize: 20),
-              ),
-              if (!_emailIsValid) ...[
-                const SizedBox(height: 5),
-                const Text(
-                  'Некорректный E-mail',
-                  style: TextStyle(color: TopGColors.yRed),
-                ),
-              ],
               const SizedBox(height: 15),
               TextField(
                 controller: _passwordController,
@@ -194,6 +156,16 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                   if (!_validCreds()) {
                     return;
                   }
+                  final result = await ref
+                      .watch(HashClashDi.authProvider.notifier)
+                      .signUp(
+                        login: _usernameController.text.trim(),
+                        password: _passwordController.text.trim(),
+                      );
+                  await result.mapOrNull(
+                    success: (_) async =>
+                        context.router.replaceAll([const HomeRoute()]),
+                  );
                 },
                 type: TopGType.knowledge,
               ),
@@ -207,7 +179,6 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   @override
   void dispose() {
     _usernameController.dispose();
-    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }

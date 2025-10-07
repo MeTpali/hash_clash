@@ -7,6 +7,7 @@ import '../../../core/theme/constants/constants.dart';
 import '../../../core/theme/constants/types.dart';
 import '../../../core/utils/ui_utils.dart';
 import '../../../core/widgets/buttons/main_button.dart';
+import '../../../di/hash_clash_di.dart';
 import '../../../routing/app_router.dart';
 
 @RoutePage()
@@ -18,24 +19,16 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  late final TextEditingController _emailController;
+  late final TextEditingController _loginController;
   late final TextEditingController _passwordController;
-  bool _emailIsValid = true;
   bool _passwordIsValid = true;
   bool _obscurePassword = true;
 
   @override
   void initState() {
     super.initState();
-    _emailController = TextEditingController();
+    _loginController = TextEditingController();
     _passwordController = TextEditingController();
-  }
-
-  bool isValidEmail(String email) {
-    final emailRegex = RegExp(
-      r'^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$',
-    );
-    return emailRegex.hasMatch(email);
   }
 
   bool isStrongPassword(String password) {
@@ -55,19 +48,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   bool _validCreds() {
-    _emailIsValid = isValidEmail(_emailController.text);
     _passwordIsValid = isStrongPassword(_passwordController.text);
     setState(() {});
-    return _emailIsValid && _passwordIsValid;
+    return _passwordIsValid;
   }
 
   @override
   Widget build(BuildContext context) {
-    final emailBorder = OutlineInputBorder(
+    final loginBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(16),
-      borderSide: BorderSide(
-        color: _emailIsValid ? TopGColors.primary : TopGColors.yRed,
-      ),
+      borderSide: const BorderSide(color: TopGColors.primary),
     );
     final passwordBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(16),
@@ -97,28 +87,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
               ),
               TextField(
-                controller: _emailController,
+                controller: _loginController,
                 decoration: InputDecoration(
-                  border: emailBorder,
-                  enabledBorder: emailBorder,
-                  focusedBorder: emailBorder,
-                  disabledBorder: emailBorder,
-                  errorBorder: emailBorder,
-                  focusedErrorBorder: emailBorder,
-                  labelText: 'E-mail',
-                  labelStyle: TextStyle(
-                    color: _emailIsValid ? TopGColors.primary : TopGColors.yRed,
-                  ),
+                  border: loginBorder,
+                  enabledBorder: loginBorder,
+                  focusedBorder: loginBorder,
+                  disabledBorder: loginBorder,
+                  errorBorder: loginBorder,
+                  focusedErrorBorder: loginBorder,
+                  labelText: 'Имя пользователя',
+                  labelStyle: const TextStyle(color: TopGColors.primary),
                 ),
                 style: const TextStyle(fontSize: 20),
               ),
-              if (!_emailIsValid) ...[
-                const SizedBox(height: 5),
-                const Text(
-                  'Некорректный E-mail',
-                  style: TextStyle(color: TopGColors.yRed),
-                ),
-              ],
               const SizedBox(height: 15),
               TextField(
                 controller: _passwordController,
@@ -174,6 +155,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   if (!_validCreds()) {
                     return;
                   }
+                  final result = await ref
+                      .read(HashClashDi.authProvider.notifier)
+                      .signIn(
+                        login: _loginController.text.trim(),
+                        password: _passwordController.text.trim(),
+                      );
+                  await result.mapOrNull(
+                    success: (_) async =>
+                        context.router.replaceAll([const HomeRoute()]),
+                  );
                 },
                 type: TopGType.knowledge,
               ),
@@ -200,7 +191,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   void dispose() {
-    _emailController.dispose();
+    _loginController.dispose();
     _passwordController.dispose();
     super.dispose();
   }

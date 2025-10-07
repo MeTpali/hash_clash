@@ -28,7 +28,7 @@ class AuthRepository {
     try {
       final response = await _dio.post<Map<String, dynamic>>(
         '$path/login',
-        data: authRequest,
+        data: authRequest.toJson(),
       );
 
       if (response.statusCode == 401) {
@@ -64,7 +64,7 @@ class AuthRepository {
     try {
       final response = await _dio.post<Map<String, dynamic>>(
         '$path/register',
-        data: registerRequest,
+        data: registerRequest.toJson(),
       );
 
       if (response.statusCode == 401) {
@@ -76,7 +76,7 @@ class AuthRepository {
         );
       }
 
-      if (response.statusCode != null && response.statusCode == 200) {
+      if (response.statusCode != null && response.statusCode == 201) {
         if (response.data == null) {
           return const ResponseResult.error(
             ResponseError.unexpected('Произошла непредвиденная ошибка'),
@@ -102,7 +102,7 @@ class AuthRepository {
     try {
       final response = await _dio.post<Map<String, dynamic>>(
         '$path/totp/generate',
-        data: totpGenerateRequest,
+        data: totpGenerateRequest.toJson(),
       );
 
       if (response.statusCode == 401) {
@@ -140,7 +140,7 @@ class AuthRepository {
     try {
       final response = await _dio.post<Map<String, dynamic>>(
         '$path/totp/verify',
-        data: totpVerifyRequest,
+        data: totpVerifyRequest.toJson(),
       );
 
       if (response.statusCode == 401) {
@@ -178,7 +178,7 @@ class AuthRepository {
     try {
       final response = await _dio.post<Map<String, dynamic>>(
         '$path/totp/confirm',
-        data: totpConfirmRequest,
+        data: totpConfirmRequest.toJson(),
       );
 
       if (response.statusCode == 401) {
@@ -216,7 +216,7 @@ class AuthRepository {
     try {
       final response = await _dio.post<Map<String, dynamic>>(
         '$path/email/add',
-        data: addEmailRequest,
+        data: addEmailRequest.toJson(),
       );
 
       if (response.statusCode == 401) {
@@ -254,7 +254,7 @@ class AuthRepository {
     try {
       final response = await _dio.put<Map<String, dynamic>>(
         '$path/email/update',
-        data: updateEmailRequest,
+        data: updateEmailRequest.toJson(),
       );
 
       if (response.statusCode == 401) {

@@ -15,7 +15,7 @@ class AuthScreen extends StatelessWidget {
     unawaited(
       Future<void>.delayed(const Duration(seconds: 1)).then((_) async {
         if (!context.mounted) return;
-        context.router.replace(const LoginRoute());
+        unawaited(context.router.replace(const LoginRoute()));
       }),
     );
     return Scaffold(
