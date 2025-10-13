@@ -8,6 +8,7 @@ import '../models/auth_response/auth_response.dart';
 import '../models/register_request/register_request.dart';
 import '../models/register_response/register_response.dart';
 import '../models/response_result/response_result.dart';
+import '../models/send_email_confirmation_response/send_email_confirmation_response.dart';
 import '../models/totp_confirm_request/totp_confirm_request.dart';
 import '../models/totp_confirm_response/totp_confirm_response.dart';
 import '../models/totp_generate_request/totp_generate_request.dart';
@@ -283,6 +284,44 @@ class AuthRepository {
       }
     } on DioException catch (e) {
       return DioUtils.handleDioException<UpdateEmailResponse>(e);
+    }
+  }
+
+  Future<ResponseResult<SendEmailConfirmationResponse>> sendEmailLoginCode({
+    required int userId,
+  }) async {
+    try {
+      final response = await _dio.post<Map<String, dynamic>>(
+        '$path/send-email-confirmation',
+        data: {'user_id': userId},
+      );
+
+      if (response.statusCode == 401) {
+        return ResponseResult.error(
+          ResponseError.unexpected(
+            response.data!['message']?.toString() ??
+                'Произошла непредвиденная ошибка',
+          ),
+        );
+      }
+
+      if (response.statusCode != null && response.statusCode == 200) {
+        if (response.data == null) {
+          return const ResponseResult.error(
+            ResponseError.unexpected('Неудалось получить данные пользователя'),
+          );
+        }
+
+        return ResponseResult.success(
+          SendEmailConfirmationResponse.fromJson(response.data!),
+        );
+      } else {
+        return ResponseResult.error(
+          ResponseError.server('Server error', response.statusCode),
+        );
+      }
+    } on DioException catch (e) {
+      return DioUtils.handleDioException<SendEmailConfirmationResponse>(e);
     }
   }
 }
