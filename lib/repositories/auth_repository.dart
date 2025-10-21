@@ -287,7 +287,7 @@ class AuthRepository {
     }
   }
 
-  Future<ResponseResult<SendEmailConfirmationResponse>> sendEmailLoginCode({
+  Future<ResponseResult<SendEmailConfirmationResponse>> sendEmailConfirmation({
     required int userId,
   }) async {
     try {

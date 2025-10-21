@@ -2,6 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../models/add_email_request/add_email_request.dart';
+import '../../../models/totp_confirm_request/totp_confirm_request.dart';
+import '../../../models/totp_generate_request/totp_generate_request.dart';
+import '../../../models/update_email_request/update_email_request.dart';
+import '../../../repositories/auth_repository.dart';
 import '../../../repositories/user_repository.dart';
 import '../../auth/providers/auth_notifier.dart';
 import '../../auth/providers/auth_state.dart';
@@ -9,11 +14,14 @@ import 'profile_state.dart';
 
 class ProfileNotifier extends StateNotifier<ProfileState> {
   final AuthNotifier _authNotifier;
+  final AuthRepository _authRepository;
   final UserRepository _userRepository;
   ProfileNotifier({
     required AuthNotifier authNotifier,
+    required AuthRepository authRepository,
     required UserRepository userRepository,
   }) : _authNotifier = authNotifier,
+       _authRepository = authRepository,
        _userRepository = userRepository,
        super(const ProfileState.idle());
 
@@ -31,9 +39,12 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
     );
   }
 
-  Future<void> tryFetchUser() async => _authNotifier.authState.mapOrNull(
-    sighnedIn: (auth) async => fetchUser(auth.userId),
-  );
+  Future<void> tryFetchUser() async {
+    await fetchUser(5);
+    //   await _authNotifier.authState.mapOrNull(
+    //   sighnedIn: (auth) async => fetchUser(1),
+    // );
+  }
 
   Future<void> fetchUser(int id) async {
     final result = await _userRepository.fetchMe(userId: id);
@@ -51,6 +62,64 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
       error: (error) {},
     );
   }
+
+  Future<String?> generateTotp() async => state.mapOrNull<Future<String?>>(
+    user: (user) async {
+      final result = await _authRepository.generateTotp(
+        totpGenerateRequest: TotpGenerateRequest(userId: user.id),
+      );
+
+      return result.whenOrNull(success: (response) => response.totpUri);
+    },
+  );
+
+  Future<void> confirmTotp({required String code}) async =>
+      state.mapOrNull<Future<void>>(
+        user: (user) async {
+          final result = await _authRepository.confirmTotp(
+            totpConfirmRequest: TotpConfirmRequest(userId: user.id, code: code),
+          );
+
+          await result.whenOrNull(
+            success: (response) async => fetchUser(response.userId),
+          );
+        },
+      );
+
+  Future<void> addEmail({required String email}) async =>
+      state.mapOrNull<Future<void>>(
+        user: (user) async {
+          final result = await _authRepository.addEmail(
+            addEmailRequest: AddEmailRequest(userId: user.id, email: email),
+          );
+
+          await result.whenOrNull(
+            success: (response) async => fetchUser(response.userId),
+          );
+        },
+      );
+
+  Future<void> updateEmail({required String email}) async =>
+      state.mapOrNull<Future<void>>(
+        user: (user) async {
+          final result = await _authRepository.updateEmail(
+            updateEmailRequest: UpdateEmailRequest(
+              userId: user.id,
+              email: email,
+            ),
+          );
+
+          await result.whenOrNull(
+            success: (response) async => fetchUser(response.userId),
+          );
+        },
+      );
+
+  Future<void> confirmEmail({required String code}) async =>
+      state.mapOrNull<Future<void>>(
+        user: (user) async =>
+            _authRepository.sendEmailConfirmation(userId: user.id),
+      );
 
   @override
   void dispose() {
