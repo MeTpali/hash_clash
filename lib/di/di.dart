@@ -7,6 +7,7 @@ import 'package:talker_dio_logger/talker_dio_logger_settings.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
 import '../repositories/auth_repository.dart';
+import '../repositories/temp_codes_repository.dart';
 import '../repositories/texts_repository.dart';
 import '../repositories/user_repository.dart';
 import '../routing/app_router.dart';
@@ -32,6 +33,9 @@ void configureDependencies() {
   getIt.registerSingleton<AuthRepository>(AuthRepository(getIt<Dio>()));
   getIt.registerSingleton<TextsRepository>(TextsRepository(getIt<Dio>()));
   getIt.registerSingleton<UserRepository>(UserRepository(getIt<Dio>()));
+  getIt.registerSingleton<TempCodesRepository>(
+    TempCodesRepository(getIt<Dio>()),
+  );
 }
 
 Talker _setupTalker() {
@@ -47,9 +51,9 @@ Talker _setupTalker() {
 Dio _setupDio(Talker talker) {
   final dio = Dio(
     BaseOptions(
-      baseUrl: 'http://192.168.0.101:8000/api/v1',
-      connectTimeout: const Duration(seconds: 7),
-      receiveTimeout: const Duration(seconds: 7),
+      baseUrl: 'http://192.168.1.35:8000/api/v1',
+      connectTimeout: const Duration(seconds: 20),
+      receiveTimeout: const Duration(seconds: 20),
     ),
   );
 

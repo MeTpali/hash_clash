@@ -20,32 +20,53 @@ mixin _$AuthState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loggedOut,
+    required TResult Function(int userId, String email, bool totpEnabled)
+    emailVerificationRequired,
+    required TResult Function(int userId) totpVerificationRequired,
     required TResult Function(int userId) sighnedIn,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loggedOut,
+    TResult? Function(int userId, String email, bool totpEnabled)?
+    emailVerificationRequired,
+    TResult? Function(int userId)? totpVerificationRequired,
     TResult? Function(int userId)? sighnedIn,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loggedOut,
+    TResult Function(int userId, String email, bool totpEnabled)?
+    emailVerificationRequired,
+    TResult Function(int userId)? totpVerificationRequired,
     TResult Function(int userId)? sighnedIn,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(LoggedOutAuthState value) loggedOut,
+    required TResult Function(EmailVerificationRequiredAuthState value)
+    emailVerificationRequired,
+    required TResult Function(TotpVerificationRequiredAuthState value)
+    totpVerificationRequired,
     required TResult Function(SighnedInAuthState value) sighnedIn,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(LoggedOutAuthState value)? loggedOut,
+    TResult? Function(EmailVerificationRequiredAuthState value)?
+    emailVerificationRequired,
+    TResult? Function(TotpVerificationRequiredAuthState value)?
+    totpVerificationRequired,
     TResult? Function(SighnedInAuthState value)? sighnedIn,
   }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(LoggedOutAuthState value)? loggedOut,
+    TResult Function(EmailVerificationRequiredAuthState value)?
+    emailVerificationRequired,
+    TResult Function(TotpVerificationRequiredAuthState value)?
+    totpVerificationRequired,
     TResult Function(SighnedInAuthState value)? sighnedIn,
     required TResult orElse(),
   }) => throw _privateConstructorUsedError;
@@ -115,6 +136,9 @@ class _$LoggedOutAuthStateImpl implements LoggedOutAuthState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loggedOut,
+    required TResult Function(int userId, String email, bool totpEnabled)
+    emailVerificationRequired,
+    required TResult Function(int userId) totpVerificationRequired,
     required TResult Function(int userId) sighnedIn,
   }) {
     return loggedOut();
@@ -124,6 +148,9 @@ class _$LoggedOutAuthStateImpl implements LoggedOutAuthState {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loggedOut,
+    TResult? Function(int userId, String email, bool totpEnabled)?
+    emailVerificationRequired,
+    TResult? Function(int userId)? totpVerificationRequired,
     TResult? Function(int userId)? sighnedIn,
   }) {
     return loggedOut?.call();
@@ -133,6 +160,9 @@ class _$LoggedOutAuthStateImpl implements LoggedOutAuthState {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loggedOut,
+    TResult Function(int userId, String email, bool totpEnabled)?
+    emailVerificationRequired,
+    TResult Function(int userId)? totpVerificationRequired,
     TResult Function(int userId)? sighnedIn,
     required TResult orElse(),
   }) {
@@ -146,6 +176,10 @@ class _$LoggedOutAuthStateImpl implements LoggedOutAuthState {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(LoggedOutAuthState value) loggedOut,
+    required TResult Function(EmailVerificationRequiredAuthState value)
+    emailVerificationRequired,
+    required TResult Function(TotpVerificationRequiredAuthState value)
+    totpVerificationRequired,
     required TResult Function(SighnedInAuthState value) sighnedIn,
   }) {
     return loggedOut(this);
@@ -155,6 +189,10 @@ class _$LoggedOutAuthStateImpl implements LoggedOutAuthState {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(LoggedOutAuthState value)? loggedOut,
+    TResult? Function(EmailVerificationRequiredAuthState value)?
+    emailVerificationRequired,
+    TResult? Function(TotpVerificationRequiredAuthState value)?
+    totpVerificationRequired,
     TResult? Function(SighnedInAuthState value)? sighnedIn,
   }) {
     return loggedOut?.call(this);
@@ -164,6 +202,10 @@ class _$LoggedOutAuthStateImpl implements LoggedOutAuthState {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(LoggedOutAuthState value)? loggedOut,
+    TResult Function(EmailVerificationRequiredAuthState value)?
+    emailVerificationRequired,
+    TResult Function(TotpVerificationRequiredAuthState value)?
+    totpVerificationRequired,
     TResult Function(SighnedInAuthState value)? sighnedIn,
     required TResult orElse(),
   }) {
@@ -176,6 +218,380 @@ class _$LoggedOutAuthStateImpl implements LoggedOutAuthState {
 
 abstract class LoggedOutAuthState implements AuthState {
   const factory LoggedOutAuthState() = _$LoggedOutAuthStateImpl;
+}
+
+/// @nodoc
+abstract class _$$EmailVerificationRequiredAuthStateImplCopyWith<$Res> {
+  factory _$$EmailVerificationRequiredAuthStateImplCopyWith(
+    _$EmailVerificationRequiredAuthStateImpl value,
+    $Res Function(_$EmailVerificationRequiredAuthStateImpl) then,
+  ) = __$$EmailVerificationRequiredAuthStateImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int userId, String email, bool totpEnabled});
+}
+
+/// @nodoc
+class __$$EmailVerificationRequiredAuthStateImplCopyWithImpl<$Res>
+    extends
+        _$AuthStateCopyWithImpl<$Res, _$EmailVerificationRequiredAuthStateImpl>
+    implements _$$EmailVerificationRequiredAuthStateImplCopyWith<$Res> {
+  __$$EmailVerificationRequiredAuthStateImplCopyWithImpl(
+    _$EmailVerificationRequiredAuthStateImpl _value,
+    $Res Function(_$EmailVerificationRequiredAuthStateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? userId = null,
+    Object? email = null,
+    Object? totpEnabled = null,
+  }) {
+    return _then(
+      _$EmailVerificationRequiredAuthStateImpl(
+        userId: null == userId
+            ? _value.userId
+            : userId // ignore: cast_nullable_to_non_nullable
+                  as int,
+        email: null == email
+            ? _value.email
+            : email // ignore: cast_nullable_to_non_nullable
+                  as String,
+        totpEnabled: null == totpEnabled
+            ? _value.totpEnabled
+            : totpEnabled // ignore: cast_nullable_to_non_nullable
+                  as bool,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+class _$EmailVerificationRequiredAuthStateImpl
+    implements EmailVerificationRequiredAuthState {
+  const _$EmailVerificationRequiredAuthStateImpl({
+    required this.userId,
+    required this.email,
+    required this.totpEnabled,
+  });
+
+  @override
+  final int userId;
+  @override
+  final String email;
+  @override
+  final bool totpEnabled;
+
+  @override
+  String toString() {
+    return 'AuthState.emailVerificationRequired(userId: $userId, email: $email, totpEnabled: $totpEnabled)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$EmailVerificationRequiredAuthStateImpl &&
+            (identical(other.userId, userId) || other.userId == userId) &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.totpEnabled, totpEnabled) ||
+                other.totpEnabled == totpEnabled));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, userId, email, totpEnabled);
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$EmailVerificationRequiredAuthStateImplCopyWith<
+    _$EmailVerificationRequiredAuthStateImpl
+  >
+  get copyWith =>
+      __$$EmailVerificationRequiredAuthStateImplCopyWithImpl<
+        _$EmailVerificationRequiredAuthStateImpl
+      >(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() loggedOut,
+    required TResult Function(int userId, String email, bool totpEnabled)
+    emailVerificationRequired,
+    required TResult Function(int userId) totpVerificationRequired,
+    required TResult Function(int userId) sighnedIn,
+  }) {
+    return emailVerificationRequired(userId, email, totpEnabled);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? loggedOut,
+    TResult? Function(int userId, String email, bool totpEnabled)?
+    emailVerificationRequired,
+    TResult? Function(int userId)? totpVerificationRequired,
+    TResult? Function(int userId)? sighnedIn,
+  }) {
+    return emailVerificationRequired?.call(userId, email, totpEnabled);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? loggedOut,
+    TResult Function(int userId, String email, bool totpEnabled)?
+    emailVerificationRequired,
+    TResult Function(int userId)? totpVerificationRequired,
+    TResult Function(int userId)? sighnedIn,
+    required TResult orElse(),
+  }) {
+    if (emailVerificationRequired != null) {
+      return emailVerificationRequired(userId, email, totpEnabled);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(LoggedOutAuthState value) loggedOut,
+    required TResult Function(EmailVerificationRequiredAuthState value)
+    emailVerificationRequired,
+    required TResult Function(TotpVerificationRequiredAuthState value)
+    totpVerificationRequired,
+    required TResult Function(SighnedInAuthState value) sighnedIn,
+  }) {
+    return emailVerificationRequired(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(LoggedOutAuthState value)? loggedOut,
+    TResult? Function(EmailVerificationRequiredAuthState value)?
+    emailVerificationRequired,
+    TResult? Function(TotpVerificationRequiredAuthState value)?
+    totpVerificationRequired,
+    TResult? Function(SighnedInAuthState value)? sighnedIn,
+  }) {
+    return emailVerificationRequired?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(LoggedOutAuthState value)? loggedOut,
+    TResult Function(EmailVerificationRequiredAuthState value)?
+    emailVerificationRequired,
+    TResult Function(TotpVerificationRequiredAuthState value)?
+    totpVerificationRequired,
+    TResult Function(SighnedInAuthState value)? sighnedIn,
+    required TResult orElse(),
+  }) {
+    if (emailVerificationRequired != null) {
+      return emailVerificationRequired(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class EmailVerificationRequiredAuthState implements AuthState {
+  const factory EmailVerificationRequiredAuthState({
+    required final int userId,
+    required final String email,
+    required final bool totpEnabled,
+  }) = _$EmailVerificationRequiredAuthStateImpl;
+
+  int get userId;
+  String get email;
+  bool get totpEnabled;
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$EmailVerificationRequiredAuthStateImplCopyWith<
+    _$EmailVerificationRequiredAuthStateImpl
+  >
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$TotpVerificationRequiredAuthStateImplCopyWith<$Res> {
+  factory _$$TotpVerificationRequiredAuthStateImplCopyWith(
+    _$TotpVerificationRequiredAuthStateImpl value,
+    $Res Function(_$TotpVerificationRequiredAuthStateImpl) then,
+  ) = __$$TotpVerificationRequiredAuthStateImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int userId});
+}
+
+/// @nodoc
+class __$$TotpVerificationRequiredAuthStateImplCopyWithImpl<$Res>
+    extends
+        _$AuthStateCopyWithImpl<$Res, _$TotpVerificationRequiredAuthStateImpl>
+    implements _$$TotpVerificationRequiredAuthStateImplCopyWith<$Res> {
+  __$$TotpVerificationRequiredAuthStateImplCopyWithImpl(
+    _$TotpVerificationRequiredAuthStateImpl _value,
+    $Res Function(_$TotpVerificationRequiredAuthStateImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? userId = null}) {
+    return _then(
+      _$TotpVerificationRequiredAuthStateImpl(
+        userId: null == userId
+            ? _value.userId
+            : userId // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+
+class _$TotpVerificationRequiredAuthStateImpl
+    implements TotpVerificationRequiredAuthState {
+  const _$TotpVerificationRequiredAuthStateImpl({required this.userId});
+
+  @override
+  final int userId;
+
+  @override
+  String toString() {
+    return 'AuthState.totpVerificationRequired(userId: $userId)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$TotpVerificationRequiredAuthStateImpl &&
+            (identical(other.userId, userId) || other.userId == userId));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, userId);
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$TotpVerificationRequiredAuthStateImplCopyWith<
+    _$TotpVerificationRequiredAuthStateImpl
+  >
+  get copyWith =>
+      __$$TotpVerificationRequiredAuthStateImplCopyWithImpl<
+        _$TotpVerificationRequiredAuthStateImpl
+      >(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() loggedOut,
+    required TResult Function(int userId, String email, bool totpEnabled)
+    emailVerificationRequired,
+    required TResult Function(int userId) totpVerificationRequired,
+    required TResult Function(int userId) sighnedIn,
+  }) {
+    return totpVerificationRequired(userId);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? loggedOut,
+    TResult? Function(int userId, String email, bool totpEnabled)?
+    emailVerificationRequired,
+    TResult? Function(int userId)? totpVerificationRequired,
+    TResult? Function(int userId)? sighnedIn,
+  }) {
+    return totpVerificationRequired?.call(userId);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? loggedOut,
+    TResult Function(int userId, String email, bool totpEnabled)?
+    emailVerificationRequired,
+    TResult Function(int userId)? totpVerificationRequired,
+    TResult Function(int userId)? sighnedIn,
+    required TResult orElse(),
+  }) {
+    if (totpVerificationRequired != null) {
+      return totpVerificationRequired(userId);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(LoggedOutAuthState value) loggedOut,
+    required TResult Function(EmailVerificationRequiredAuthState value)
+    emailVerificationRequired,
+    required TResult Function(TotpVerificationRequiredAuthState value)
+    totpVerificationRequired,
+    required TResult Function(SighnedInAuthState value) sighnedIn,
+  }) {
+    return totpVerificationRequired(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(LoggedOutAuthState value)? loggedOut,
+    TResult? Function(EmailVerificationRequiredAuthState value)?
+    emailVerificationRequired,
+    TResult? Function(TotpVerificationRequiredAuthState value)?
+    totpVerificationRequired,
+    TResult? Function(SighnedInAuthState value)? sighnedIn,
+  }) {
+    return totpVerificationRequired?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(LoggedOutAuthState value)? loggedOut,
+    TResult Function(EmailVerificationRequiredAuthState value)?
+    emailVerificationRequired,
+    TResult Function(TotpVerificationRequiredAuthState value)?
+    totpVerificationRequired,
+    TResult Function(SighnedInAuthState value)? sighnedIn,
+    required TResult orElse(),
+  }) {
+    if (totpVerificationRequired != null) {
+      return totpVerificationRequired(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class TotpVerificationRequiredAuthState implements AuthState {
+  const factory TotpVerificationRequiredAuthState({required final int userId}) =
+      _$TotpVerificationRequiredAuthStateImpl;
+
+  int get userId;
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$TotpVerificationRequiredAuthStateImplCopyWith<
+    _$TotpVerificationRequiredAuthStateImpl
+  >
+  get copyWith => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
@@ -252,6 +668,9 @@ class _$SighnedInAuthStateImpl implements SighnedInAuthState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() loggedOut,
+    required TResult Function(int userId, String email, bool totpEnabled)
+    emailVerificationRequired,
+    required TResult Function(int userId) totpVerificationRequired,
     required TResult Function(int userId) sighnedIn,
   }) {
     return sighnedIn(userId);
@@ -261,6 +680,9 @@ class _$SighnedInAuthStateImpl implements SighnedInAuthState {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? loggedOut,
+    TResult? Function(int userId, String email, bool totpEnabled)?
+    emailVerificationRequired,
+    TResult? Function(int userId)? totpVerificationRequired,
     TResult? Function(int userId)? sighnedIn,
   }) {
     return sighnedIn?.call(userId);
@@ -270,6 +692,9 @@ class _$SighnedInAuthStateImpl implements SighnedInAuthState {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? loggedOut,
+    TResult Function(int userId, String email, bool totpEnabled)?
+    emailVerificationRequired,
+    TResult Function(int userId)? totpVerificationRequired,
     TResult Function(int userId)? sighnedIn,
     required TResult orElse(),
   }) {
@@ -283,6 +708,10 @@ class _$SighnedInAuthStateImpl implements SighnedInAuthState {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(LoggedOutAuthState value) loggedOut,
+    required TResult Function(EmailVerificationRequiredAuthState value)
+    emailVerificationRequired,
+    required TResult Function(TotpVerificationRequiredAuthState value)
+    totpVerificationRequired,
     required TResult Function(SighnedInAuthState value) sighnedIn,
   }) {
     return sighnedIn(this);
@@ -292,6 +721,10 @@ class _$SighnedInAuthStateImpl implements SighnedInAuthState {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(LoggedOutAuthState value)? loggedOut,
+    TResult? Function(EmailVerificationRequiredAuthState value)?
+    emailVerificationRequired,
+    TResult? Function(TotpVerificationRequiredAuthState value)?
+    totpVerificationRequired,
     TResult? Function(SighnedInAuthState value)? sighnedIn,
   }) {
     return sighnedIn?.call(this);
@@ -301,6 +734,10 @@ class _$SighnedInAuthStateImpl implements SighnedInAuthState {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(LoggedOutAuthState value)? loggedOut,
+    TResult Function(EmailVerificationRequiredAuthState value)?
+    emailVerificationRequired,
+    TResult Function(TotpVerificationRequiredAuthState value)?
+    totpVerificationRequired,
     TResult Function(SighnedInAuthState value)? sighnedIn,
     required TResult orElse(),
   }) {

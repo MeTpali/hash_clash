@@ -9,6 +9,8 @@ import '../../../core/utils/ui_utils.dart';
 import '../../../core/widgets/buttons/main_button.dart';
 import '../../../di/hash_clash_di.dart';
 import '../../../routing/app_router.dart';
+import '../widgets/email_verification_dialog.dart';
+import '../widgets/totp_verification_dialog.dart';
 
 @RoutePage()
 class LoginScreen extends ConsumerStatefulWidget {
@@ -51,6 +53,56 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     _passwordIsValid = isStrongPassword(_passwordController.text);
     setState(() {});
     return _passwordIsValid;
+  }
+
+  Future<void> _handleAuthState(BuildContext context, WidgetRef ref) async {
+    final authState = ref.read(HashClashDi.authProvider);
+
+    await authState.whenOrNull(
+      emailVerificationRequired: (userId, email, totpEnabled) async {
+        final result = await showDialog<bool>(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) =>
+              EmailVerificationDialog(email: email, userId: userId),
+        );
+
+        if (result == true && context.mounted) {
+          // После успешной верификации email проверяем нужен ли TOTP
+          final newAuthState = ref.read(HashClashDi.authProvider);
+          await newAuthState.whenOrNull(
+            totpVerificationRequired: (userId) async {
+              final totpResult = await showDialog<bool>(
+                context: context,
+                barrierDismissible: false,
+                builder: (context) => TotpVerificationDialog(userId: userId),
+              );
+
+              if (totpResult == true && context.mounted) {
+                await context.router.replaceAll([const HomeRoute()]);
+              }
+            },
+            sighnedIn: (_) async {
+              await context.router.replaceAll([const HomeRoute()]);
+            },
+          );
+        }
+      },
+      totpVerificationRequired: (userId) async {
+        final result = await showDialog<bool>(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) => TotpVerificationDialog(userId: userId),
+        );
+
+        if (result == true && context.mounted) {
+          await context.router.replaceAll([const HomeRoute()]);
+        }
+      },
+      sighnedIn: (_) async {
+        await context.router.replaceAll([const HomeRoute()]);
+      },
+    );
   }
 
   @override
@@ -162,8 +214,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         password: _passwordController.text.trim(),
                       );
                   await result.mapOrNull(
-                    success: (_) async =>
-                        context.router.replaceAll([const HomeRoute()]),
+                    success: (_) async => _handleAuthState(context, ref),
                   );
                 },
                 type: TopGType.knowledge,

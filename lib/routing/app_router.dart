@@ -12,10 +12,10 @@ part 'app_router.gr.dart';
 class AppRouter extends RootStackRouter {
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(page: AuthRoute.page),
+    AutoRoute(page: AuthRoute.page, initial: true),
     AutoRoute(page: LoginRoute.page),
     AutoRoute(page: RegistrationRoute.page),
-    AutoRoute(page: HomeRoute.page, initial: true),
+    AutoRoute(page: HomeRoute.page),
     AutoRoute(page: ProfileRoute.page),
   ];
 }
