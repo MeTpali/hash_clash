@@ -23,8 +23,8 @@ TotpConfirmResponse _$TotpConfirmResponseFromJson(Map<String, dynamic> json) {
 mixin _$TotpConfirmResponse {
   @JsonKey(name: 'user_id')
   int get userId => throw _privateConstructorUsedError;
-  @JsonKey(name: 'code')
-  String get code => throw _privateConstructorUsedError;
+  @JsonKey(name: 'message')
+  String get message => throw _privateConstructorUsedError;
 
   /// Serializes this TotpConfirmResponse to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -45,7 +45,7 @@ abstract class $TotpConfirmResponseCopyWith<$Res> {
   @useResult
   $Res call({
     @JsonKey(name: 'user_id') int userId,
-    @JsonKey(name: 'code') String code,
+    @JsonKey(name: 'message') String message,
   });
 }
 
@@ -63,16 +63,16 @@ class _$TotpConfirmResponseCopyWithImpl<$Res, $Val extends TotpConfirmResponse>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? userId = null, Object? code = null}) {
+  $Res call({Object? userId = null, Object? message = null}) {
     return _then(
       _value.copyWith(
             userId: null == userId
                 ? _value.userId
                 : userId // ignore: cast_nullable_to_non_nullable
                       as int,
-            code: null == code
-                ? _value.code
-                : code // ignore: cast_nullable_to_non_nullable
+            message: null == message
+                ? _value.message
+                : message // ignore: cast_nullable_to_non_nullable
                       as String,
           )
           as $Val,
@@ -91,7 +91,7 @@ abstract class _$$TotpConfirmResponseImplCopyWith<$Res>
   @useResult
   $Res call({
     @JsonKey(name: 'user_id') int userId,
-    @JsonKey(name: 'code') String code,
+    @JsonKey(name: 'message') String message,
   });
 }
 
@@ -108,16 +108,16 @@ class __$$TotpConfirmResponseImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? userId = null, Object? code = null}) {
+  $Res call({Object? userId = null, Object? message = null}) {
     return _then(
       _$TotpConfirmResponseImpl(
         userId: null == userId
             ? _value.userId
             : userId // ignore: cast_nullable_to_non_nullable
                   as int,
-        code: null == code
-            ? _value.code
-            : code // ignore: cast_nullable_to_non_nullable
+        message: null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
                   as String,
       ),
     );
@@ -129,7 +129,7 @@ class __$$TotpConfirmResponseImplCopyWithImpl<$Res>
 class _$TotpConfirmResponseImpl implements _TotpConfirmResponse {
   const _$TotpConfirmResponseImpl({
     @JsonKey(name: 'user_id') required this.userId,
-    @JsonKey(name: 'code') required this.code,
+    @JsonKey(name: 'message') required this.message,
   });
 
   factory _$TotpConfirmResponseImpl.fromJson(Map<String, dynamic> json) =>
@@ -139,12 +139,12 @@ class _$TotpConfirmResponseImpl implements _TotpConfirmResponse {
   @JsonKey(name: 'user_id')
   final int userId;
   @override
-  @JsonKey(name: 'code')
-  final String code;
+  @JsonKey(name: 'message')
+  final String message;
 
   @override
   String toString() {
-    return 'TotpConfirmResponse(userId: $userId, code: $code)';
+    return 'TotpConfirmResponse(userId: $userId, message: $message)';
   }
 
   @override
@@ -153,12 +153,12 @@ class _$TotpConfirmResponseImpl implements _TotpConfirmResponse {
         (other.runtimeType == runtimeType &&
             other is _$TotpConfirmResponseImpl &&
             (identical(other.userId, userId) || other.userId == userId) &&
-            (identical(other.code, code) || other.code == code));
+            (identical(other.message, message) || other.message == message));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, userId, code);
+  int get hashCode => Object.hash(runtimeType, userId, message);
 
   /// Create a copy of TotpConfirmResponse
   /// with the given fields replaced by the non-null parameter values.
@@ -180,7 +180,7 @@ class _$TotpConfirmResponseImpl implements _TotpConfirmResponse {
 abstract class _TotpConfirmResponse implements TotpConfirmResponse {
   const factory _TotpConfirmResponse({
     @JsonKey(name: 'user_id') required final int userId,
-    @JsonKey(name: 'code') required final String code,
+    @JsonKey(name: 'message') required final String message,
   }) = _$TotpConfirmResponseImpl;
 
   factory _TotpConfirmResponse.fromJson(Map<String, dynamic> json) =
@@ -190,8 +190,8 @@ abstract class _TotpConfirmResponse implements TotpConfirmResponse {
   @JsonKey(name: 'user_id')
   int get userId;
   @override
-  @JsonKey(name: 'code')
-  String get code;
+  @JsonKey(name: 'message')
+  String get message;
 
   /// Create a copy of TotpConfirmResponse
   /// with the given fields replaced by the non-null parameter values.

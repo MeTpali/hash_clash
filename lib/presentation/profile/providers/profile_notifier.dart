@@ -100,6 +100,18 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
         },
       );
 
+  Future<void> sendEmailConfirmation() async => state.mapOrNull<Future<void>>(
+    user: (user) async {
+      final result = await _authRepository.sendEmailConfirmation(
+        userId: user.id,
+      );
+
+      await result.whenOrNull(
+        success: (response) async => fetchUser(response.userId),
+      );
+    },
+  );
+
   Future<void> updateEmail({required String email}) async =>
       state.mapOrNull<Future<void>>(
         user: (user) async {

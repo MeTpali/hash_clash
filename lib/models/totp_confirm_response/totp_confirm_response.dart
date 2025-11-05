@@ -7,7 +7,7 @@ part 'totp_confirm_response.g.dart';
 class TotpConfirmResponse with _$TotpConfirmResponse {
   const factory TotpConfirmResponse({
     @JsonKey(name: 'user_id') required int userId,
-    @JsonKey(name: 'code') required String code,
+    @JsonKey(name: 'message') required String message,
   }) = _TotpConfirmResponse;
 
   factory TotpConfirmResponse.fromJson(Map<String, dynamic> json) =>
