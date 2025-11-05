@@ -159,6 +159,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                             await ref
                                 .read(HashClashDi.textProvider.notifier)
                                 .fetchText(id: t.id, userId: userId);
+                            if (!context.mounted) return;
                             final result = await context.router.push(
                               const TextRoute(),
                             );
@@ -189,7 +190,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             .read(HashClashDi.textsProvider.notifier)
             .fetchTexts(
               userId: u.id,
-              encryptionType: _selectedEncryption ?? null,
+              encryptionType: _selectedEncryption,
               isActive: _isActive,
             );
       },

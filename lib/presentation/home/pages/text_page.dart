@@ -98,7 +98,7 @@ class _TextPageState extends ConsumerState<TextPage> {
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: Colors.orange.withOpacity(0.15),
+              color: Colors.orange.withValues(alpha: 0.15),
               border: Border.all(color: Colors.orange),
               borderRadius: BorderRadius.circular(8),
             ),
@@ -142,10 +142,10 @@ class _TextPageState extends ConsumerState<TextPage> {
                         .mapOrNull(updating: (t) => !t.text.isActive) ??
                     false),
             readOnly:
-                (ref
+                ref
                     .watch(HashClashDi.textProvider)
                     .mapOrNull(updating: (t) => !t.text.isActive) ??
-                false),
+                false,
             onChanged: (value) =>
                 ref.read(HashClashDi.textProvider.notifier).setText(value),
           ),
@@ -186,10 +186,10 @@ class _TextPageState extends ConsumerState<TextPage> {
                     foregroundColor: Colors.white,
                   ),
                   onPressed:
-                      ((ref
+                      (ref
                               .watch(HashClashDi.textProvider)
                               .mapOrNull(updating: (t) => !t.text.isActive) ??
-                          false))
+                          false)
                       ? null
                       : () async {
                           final userId = ref
