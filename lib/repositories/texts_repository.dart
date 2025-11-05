@@ -3,10 +3,10 @@ import 'package:dio/dio.dart';
 import '../core/utils/dio.dart';
 import '../core/widgets/types/encryption_type.dart';
 import '../models/response_result/response_result.dart';
+import '../models/text/text_model.dart';
 import '../models/text_create_request/text_create_request.dart';
 import '../models/text_create_response/text_create_response.dart';
 import '../models/text_delete_response/text_delete_response.dart';
-import '../models/text_get_response/text_get_response.dart';
 import '../models/text_list_response/text_list_response.dart';
 import '../models/text_update_request/text_update_request.dart';
 import '../models/text_update_response/text_update_response.dart';
@@ -61,7 +61,7 @@ class TextsRepository {
   }) async {
     try {
       final response = await _dio.get<Map<String, dynamic>>(
-        '$path/register',
+        '$path/',
         queryParameters: {
           'user_id': userId,
           'is_active': ?isActive,
@@ -98,7 +98,7 @@ class TextsRepository {
     }
   }
 
-  Future<ResponseResult<TextGetResponse>> fetchText({
+  Future<ResponseResult<TextModel>> fetchText({
     required int textId,
     required int userId,
   }) async {
@@ -124,14 +124,14 @@ class TextsRepository {
           );
         }
 
-        return ResponseResult.success(TextGetResponse.fromJson(response.data!));
+        return ResponseResult.success(TextModel.fromJson(response.data!));
       } else {
         return ResponseResult.error(
           ResponseError.server('Server error', response.statusCode),
         );
       }
     } on DioException catch (e) {
-      return DioUtils.handleDioException<TextGetResponse>(e);
+      return DioUtils.handleDioException<TextModel>(e);
     }
   }
 

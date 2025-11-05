@@ -9,7 +9,9 @@ part of 'text_list_response.dart';
 _$TextListResponseImpl _$$TextListResponseImplFromJson(
   Map<String, dynamic> json,
 ) => _$TextListResponseImpl(
-  texts: (json['texts'] as List<dynamic>).map((e) => e as String).toList(),
+  texts: (json['texts'] as List<dynamic>)
+      .map((e) => TextModel.fromJson(e as Map<String, dynamic>))
+      .toList(),
   totalCount: (json['total_count'] as num).toInt(),
   message: json['message'] as String?,
 );

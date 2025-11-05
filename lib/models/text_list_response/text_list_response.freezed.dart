@@ -22,7 +22,7 @@ TextListResponse _$TextListResponseFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$TextListResponse {
   @JsonKey(name: 'texts')
-  List<String> get texts => throw _privateConstructorUsedError;
+  List<TextModel> get texts => throw _privateConstructorUsedError;
   @JsonKey(name: 'total_count')
   int get totalCount => throw _privateConstructorUsedError;
   @JsonKey(name: 'message')
@@ -46,7 +46,7 @@ abstract class $TextListResponseCopyWith<$Res> {
   ) = _$TextListResponseCopyWithImpl<$Res, TextListResponse>;
   @useResult
   $Res call({
-    @JsonKey(name: 'texts') List<String> texts,
+    @JsonKey(name: 'texts') List<TextModel> texts,
     @JsonKey(name: 'total_count') int totalCount,
     @JsonKey(name: 'message') String? message,
   });
@@ -76,7 +76,7 @@ class _$TextListResponseCopyWithImpl<$Res, $Val extends TextListResponse>
             texts: null == texts
                 ? _value.texts
                 : texts // ignore: cast_nullable_to_non_nullable
-                      as List<String>,
+                      as List<TextModel>,
             totalCount: null == totalCount
                 ? _value.totalCount
                 : totalCount // ignore: cast_nullable_to_non_nullable
@@ -101,7 +101,7 @@ abstract class _$$TextListResponseImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    @JsonKey(name: 'texts') List<String> texts,
+    @JsonKey(name: 'texts') List<TextModel> texts,
     @JsonKey(name: 'total_count') int totalCount,
     @JsonKey(name: 'message') String? message,
   });
@@ -130,7 +130,7 @@ class __$$TextListResponseImplCopyWithImpl<$Res>
         texts: null == texts
             ? _value._texts
             : texts // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
+                  as List<TextModel>,
         totalCount: null == totalCount
             ? _value.totalCount
             : totalCount // ignore: cast_nullable_to_non_nullable
@@ -148,7 +148,7 @@ class __$$TextListResponseImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$TextListResponseImpl implements _TextListResponse {
   const _$TextListResponseImpl({
-    @JsonKey(name: 'texts') required final List<String> texts,
+    @JsonKey(name: 'texts') required final List<TextModel> texts,
     @JsonKey(name: 'total_count') required this.totalCount,
     @JsonKey(name: 'message') this.message,
   }) : _texts = texts;
@@ -156,10 +156,10 @@ class _$TextListResponseImpl implements _TextListResponse {
   factory _$TextListResponseImpl.fromJson(Map<String, dynamic> json) =>
       _$$TextListResponseImplFromJson(json);
 
-  final List<String> _texts;
+  final List<TextModel> _texts;
   @override
   @JsonKey(name: 'texts')
-  List<String> get texts {
+  List<TextModel> get texts {
     if (_texts is EqualUnmodifiableListView) return _texts;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_texts);
@@ -216,7 +216,7 @@ class _$TextListResponseImpl implements _TextListResponse {
 
 abstract class _TextListResponse implements TextListResponse {
   const factory _TextListResponse({
-    @JsonKey(name: 'texts') required final List<String> texts,
+    @JsonKey(name: 'texts') required final List<TextModel> texts,
     @JsonKey(name: 'total_count') required final int totalCount,
     @JsonKey(name: 'message') final String? message,
   }) = _$TextListResponseImpl;
@@ -226,7 +226,7 @@ abstract class _TextListResponse implements TextListResponse {
 
   @override
   @JsonKey(name: 'texts')
-  List<String> get texts;
+  List<TextModel> get texts;
   @override
   @JsonKey(name: 'total_count')
   int get totalCount;

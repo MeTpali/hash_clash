@@ -89,3 +89,19 @@ class RegistrationRoute extends PageRouteInfo<void> {
     },
   );
 }
+
+/// generated route for
+/// [TextPage]
+class TextRoute extends PageRouteInfo<void> {
+  const TextRoute({List<PageRouteInfo>? children})
+    : super(TextRoute.name, initialChildren: children);
+
+  static const String name = 'TextRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const TextPage();
+    },
+  );
+}

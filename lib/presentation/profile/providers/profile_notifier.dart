@@ -25,6 +25,8 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
        _userRepository = userRepository,
        super(const ProfileState.idle());
 
+  ProfileState get profileState => state;
+
   StreamSubscription<AuthState>? _sub;
 
   Future<void> init() async {
@@ -40,10 +42,9 @@ class ProfileNotifier extends StateNotifier<ProfileState> {
   }
 
   Future<void> tryFetchUser() async {
-    await fetchUser(5);
-    //   await _authNotifier.authState.mapOrNull(
-    //   sighnedIn: (auth) async => fetchUser(1),
-    // );
+    await _authNotifier.authState.mapOrNull(
+      sighnedIn: (auth) async => fetchUser(auth.userId),
+    );
   }
 
   Future<void> fetchUser(int id) async {

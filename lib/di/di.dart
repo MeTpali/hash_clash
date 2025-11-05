@@ -51,7 +51,7 @@ Talker _setupTalker() {
 Dio _setupDio(Talker talker) {
   final dio = Dio(
     BaseOptions(
-      baseUrl: 'http://192.168.1.35:8000/api/v1',
+      baseUrl: 'http://192.168.1.52:8000/api/v1',
       connectTimeout: const Duration(seconds: 20),
       receiveTimeout: const Duration(seconds: 20),
     ),

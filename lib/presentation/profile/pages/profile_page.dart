@@ -39,10 +39,15 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
           preferredSize: Size(MediaQuery.of(context).size.width, 1),
           child: const Divider(height: 1, thickness: 1),
         ),
-        leading: Center(
-          child: Hero(tag: AppAssets.logo, child: Image.asset(AppAssets.logo)),
-        ),
         title: const Text('Профиль'),
+        actions: [
+          Center(
+            child: Hero(
+              tag: AppAssets.logo,
+              child: Image.asset(AppAssets.logo),
+            ),
+          ),
+        ],
       ),
       body: profileState.map(
         idle: (_) => const EmptyProfile(),
