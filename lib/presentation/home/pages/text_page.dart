@@ -172,7 +172,17 @@ class _TextPageState extends ConsumerState<TextPage> {
                                   .read(HashClashDi.textProvider.notifier)
                                   .createText();
                         if (!mounted) return;
-                        if (ok) Navigator.of(context).pop(true);
+                        if (ok) {
+                          Navigator.of(context).pop(true);
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Не удалось сохранить текст. Попробуйте ещё раз.',
+                              ),
+                            ),
+                          );
+                        }
                       },
                 icon: const Icon(Icons.save),
                 label: Text(isEditing ? 'Сохранить' : 'Создать'),

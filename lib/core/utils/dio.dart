@@ -44,6 +44,10 @@ abstract class DioUtils {
         return ResponseResult<T>.error(
           ResponseError.unexpected('Unexpected error: ${exception.message}'),
         );
+      default:
+        return ResponseResult<T>.error(
+          ResponseError.unexpected('Unexpected error: ${exception.message}'),
+        );
     }
   }
 }

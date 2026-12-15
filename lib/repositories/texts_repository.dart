@@ -34,7 +34,7 @@ class TextsRepository {
         );
       }
 
-      if (response.statusCode != null && response.statusCode == 200) {
+      if (response.statusCode == 200 || response.statusCode == 201) {
         if (response.data == null) {
           return const ResponseResult.error(
             ResponseError.unexpected('Произошла непредвиденная ошибка'),

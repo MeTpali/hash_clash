@@ -70,10 +70,7 @@ class TextNotifier extends StateNotifier<TextState> {
           );
           return true;
         },
-        error: (error) {
-          state = const TextState.idle();
-          return false;
-        },
+        error: (error) => false,
       );
     },
   );
@@ -103,10 +100,7 @@ class TextNotifier extends StateNotifier<TextState> {
           );
           return true;
         },
-        error: (error) {
-          state = const TextState.idle();
-          return false;
-        },
+        error: (error) => false,
       );
     },
   );
