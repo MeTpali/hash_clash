@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/constants/app_assets.dart';
 import '../../../core/widgets/types/encryption_type.dart';
+import '../../../core/widgets/types/user_type.dart';
 import '../../../di/hash_clash_di.dart';
 import '../../../routing/app_router.dart';
 
@@ -17,8 +18,7 @@ class HomePage extends ConsumerStatefulWidget {
 
 class _HomePageState extends ConsumerState<HomePage> {
   EncryptionType? _selectedEncryption;
-  bool? _isActive =
-      true; // true = active only; false = deleted only; null = all
+  bool? _isActive; // true = active only; false = deleted only; null = all
 
   @override
   Widget build(BuildContext context) {
@@ -64,57 +64,67 @@ class _HomePageState extends ConsumerState<HomePage> {
         onRefresh: () async => _applyFilters(),
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: DropdownButtonFormField<EncryptionType?>(
-                      value: _selectedEncryption,
-                      isExpanded: true,
-                      decoration: const InputDecoration(
-                        labelText: 'Шифрование',
-                      ),
-                      items: [
-                        const DropdownMenuItem<EncryptionType?>(
-                          value: null,
-                          child: Text('Все'),
-                        ),
-                        ...EncryptionType.values.map(
-                          (e) => DropdownMenuItem<EncryptionType?>(
-                            value: e,
-                            child: Text(e.name),
+            profile.map(
+              idle: (_) => const SizedBox.shrink(),
+              user: (user) {
+                if (user.type == UserType.admin) return const SizedBox.shrink();
+                return Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: DropdownButtonFormField<EncryptionType?>(
+                          value: _selectedEncryption,
+                          isExpanded: true,
+                          decoration: const InputDecoration(
+                            labelText: 'Шифрование',
                           ),
+                          items: [
+                            const DropdownMenuItem<EncryptionType?>(
+                              value: null,
+                              child: Text('Все'),
+                            ),
+                            ...EncryptionType.values.map(
+                              (e) => DropdownMenuItem<EncryptionType?>(
+                                value: e,
+                                child: Text(e.name),
+                              ),
+                            ),
+                          ],
+                          onChanged: (val) async {
+                            setState(() => _selectedEncryption = val);
+                            await _applyFilters();
+                          },
                         ),
-                      ],
-                      onChanged: (val) async {
-                        setState(() => _selectedEncryption = val);
-                        await _applyFilters();
-                      },
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  DropdownButton<bool?>(
-                    value: _isActive,
-                    items: const [
-                      DropdownMenuItem<bool?>(
-                        value: true,
-                        child: Text('Активные'),
                       ),
-                      DropdownMenuItem<bool?>(
-                        value: false,
-                        child: Text('Удалённые'),
+                      const SizedBox(width: 12),
+                      DropdownButton<bool?>(
+                        value: _isActive,
+                        items: const [
+                          DropdownMenuItem<bool?>(
+                            value: true,
+                            child: Text('Активные'),
+                          ),
+                          DropdownMenuItem<bool?>(
+                            value: false,
+                            child: Text('Удалённые'),
+                          ),
+                          DropdownMenuItem<bool?>(
+                            value: null,
+                            child: Text('Все'),
+                          ),
+                        ],
+                        onChanged: (val) async {
+                          setState(() => _isActive = val);
+                          await _applyFilters();
+                        },
                       ),
-                      DropdownMenuItem<bool?>(value: null, child: Text('Все')),
                     ],
-                    onChanged: (val) async {
-                      setState(() => _isActive = val);
-                      await _applyFilters();
-                    },
                   ),
-                ],
-              ),
+                );
+              },
             ),
+
             Expanded(
               child: Builder(
                 builder: (context) {
@@ -142,23 +152,9 @@ class _HomePageState extends ConsumerState<HomePage> {
                             '${t.encryptionType.name} • ${t.isActive ? 'Активен' : 'Удалён'}',
                           ),
                           onTap: () async {
-                            final userId = profile.maybeWhen(
-                              orElse: () => null,
-                              user:
-                                  (
-                                    id,
-                                    username,
-                                    type,
-                                    isEmailConfirmed,
-                                    isTotpConfirmed,
-                                    email,
-                                    createdAt,
-                                  ) => id,
-                            );
-                            if (userId == null) return;
                             await ref
                                 .read(HashClashDi.textProvider.notifier)
-                                .fetchText(id: t.id, userId: userId);
+                                .fetchText(id: t.id, userId: t.userId);
                             if (!context.mounted) return;
                             final result = await context.router.push(
                               const TextRoute(),

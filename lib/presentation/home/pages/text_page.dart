@@ -134,6 +134,7 @@ class _TextPageState extends ConsumerState<TextPage> {
             expands: true,
             maxLines: null,
             minLines: null,
+            maxLength: 250,
             keyboardType: TextInputType.multiline,
             decoration: const InputDecoration(border: InputBorder.none),
             enabled:

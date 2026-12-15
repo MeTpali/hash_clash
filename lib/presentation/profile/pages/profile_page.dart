@@ -9,6 +9,7 @@ import 'package:flutter_svg/svg.dart';
 
 import '../../../core/constants/app_assets.dart';
 import '../../../core/theme/constants/constants.dart';
+import '../../../core/widgets/types/user_type.dart';
 import '../../../di/hash_clash_di.dart';
 import '../../../routing/app_router.dart';
 import '../widgets/logout_dialog.dart';
@@ -94,12 +95,27 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                           Center(
                             child: Column(
                               children: [
-                                Text(
-                                  user.username,
-                                  style: const TextStyle(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      user.username,
+                                      style: const TextStyle(
+                                        fontSize: 24,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    if (user.type == UserType.admin)
+                                      const Text(
+                                        ' (Admin)',
+                                        style: TextStyle(
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.bold,
+
+                                          color: Colors.red,
+                                        ),
+                                      ),
+                                  ],
                                 ),
                                 const SizedBox(height: 8),
 
@@ -179,12 +195,28 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      user.username,
-                                      style: const TextStyle(
-                                        fontSize: 24,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          user.username,
+                                          style: const TextStyle(
+                                            fontSize: 24,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        if (user.type == UserType.admin)
+                                          const Text(
+                                            ' (Admin)',
+                                            style: TextStyle(
+                                              fontSize: 24,
+                                              fontWeight: FontWeight.bold,
+
+                                              color: Colors.red,
+                                            ),
+                                          ),
+                                      ],
                                     ),
                                     const SizedBox(height: 8),
                                     Row(

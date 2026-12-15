@@ -32,8 +32,9 @@ class TextsNotifier extends StateNotifier<TextsState> {
       user: (user) async {
         if (user.type == UserType.admin) {
           await fetchAdminTexts();
+          return;
         }
-        await fetchTexts(userId: user.id);
+        await _fetchTexts(userId: user.id);
       },
     );
   }
@@ -43,13 +44,41 @@ class TextsNotifier extends StateNotifier<TextsState> {
       user: (user) async {
         if (user.type == UserType.admin) {
           await fetchAdminTexts();
+          return;
         }
-        await fetchTexts(userId: user.id);
+        await _fetchTexts(userId: user.id);
       },
     );
   }
 
   Future<void> fetchTexts({
+    required int userId,
+    EncryptionType? encryptionType,
+    bool? isActive,
+  }) async {
+    await _profileNotifier.profileState.mapOrNull(
+      user: (user) async {
+        if (user.type == UserType.admin) {
+          await fetchAdminTexts();
+          return;
+        }
+        await _fetchTexts(
+          userId: user.id,
+          encryptionType: encryptionType,
+          isActive: isActive,
+        );
+      },
+      idle: (_) async {
+        await _fetchTexts(
+          userId: userId,
+          encryptionType: encryptionType,
+          isActive: isActive,
+        );
+      },
+    );
+  }
+
+  Future<void> _fetchTexts({
     required int userId,
     EncryptionType? encryptionType,
     bool? isActive,
